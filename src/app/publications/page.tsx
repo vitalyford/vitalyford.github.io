@@ -7,78 +7,37 @@ export default function Publications() {
   const { totalPapers, yearsActive } = getPublicationStats();
 
   return (
-    <div className="animate-fade-in">
+    <div className="page-flow animate-fade-in">
       <PageHeader title="Publications" />
 
       {/* Stats */}
-      <section className="section" style={{ padding: "1rem 0 2rem" }}>
-        <div
-          style={{
-            display: "flex",
-            gap: "2rem",
-            flexWrap: "wrap",
-          }}
-        >
-          <div>
-            <span
-              style={{
-                fontFamily: "var(--font-mono), monospace",
-                fontSize: "2rem",
-                fontWeight: 700,
-                color: "var(--cyber-cyan)",
-              }}
-            >
-              {totalPapers}
-            </span>
-            <span style={{ color: "var(--text-muted)", marginLeft: "0.5rem" }}>Publications</span>
-          </div>
-          <div>
-            <span
-              style={{
-                fontFamily: "var(--font-mono), monospace",
-                fontSize: "2rem",
-                fontWeight: 700,
-                color: "var(--cyber-cyan)",
-              }}
-            >
-              {yearsActive}
-            </span>
-            <span style={{ color: "var(--text-muted)", marginLeft: "0.5rem" }}>Years Active</span>
+      <section className="section">
+        <div className="cyber-stats" style={{ maxWidth: "32rem" }}>
+          <div className="cyber-stats-grid cyber-stats-grid--2">
+            <div className="cyber-stat">
+              <div className="cyber-stat-value">{totalPapers}</div>
+              <div className="cyber-stat-label">Publications</div>
+            </div>
+            <div className="cyber-stat">
+              <div className="cyber-stat-value">{yearsActive}</div>
+              <div className="cyber-stat-label">Years Active</div>
+            </div>
           </div>
         </div>
       </section>
 
-      <div className="cyber-divider" />
-
       {/* Publications by Year */}
-      <section className="section" style={{ paddingTop: "2rem" }}>
-        {publications.map((pub, index) => (
-          <div
-            key={pub.year}
-            style={{ marginBottom: index < publications.length - 1 ? "2.5rem" : 0 }}
-          >
-            {/* Year Header */}
-            <div className="publication-year">
-              <span style={{ fontFamily: "var(--font-mono), monospace" }}>{pub.year}</span>
-            </div>
+      <section className="section" style={{ paddingTop: 0 }}>
+        <div className="achievements-stack">
+        {publications.map((pub) => (
+          <div key={pub.year} className="publication-group">
+            <h2 className="publication-year">{pub.year}</h2>
 
             {/* Papers */}
-            <div
-              style={{
-                borderLeft: "2px solid var(--cyber-border)",
-                paddingLeft: "1.5rem",
-                marginLeft: "5px",
-              }}
-            >
+            <div>
               {pub.papers.map((paper, paperIndex) => (
                 <div key={paperIndex} className="publication-item">
-                  <p
-                    style={{
-                      color: "var(--text-secondary)",
-                      margin: 0,
-                      lineHeight: 1.7,
-                    }}
-                  >
+                  <p>
                     {paper.url && paper.url !== "" && paper.url !== "#" ? (
                       <ExternalLink href={paper.url} style={{ fontWeight: 500 }}>
                         {paper.name}
@@ -92,6 +51,7 @@ export default function Publications() {
             </div>
           </div>
         ))}
+        </div>
       </section>
     </div>
   );

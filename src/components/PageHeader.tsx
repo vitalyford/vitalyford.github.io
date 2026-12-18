@@ -10,7 +10,7 @@ interface PageHeaderProps {
 
 export default function PageHeader({ title, subtitle, imageSrc, altText }: PageHeaderProps) {
   return (
-    <header className="page-header animate-fade-in" style={{ marginBottom: "2rem" }}>
+    <header className="page-header animate-fade-in">
       <div
         style={{
           display: "flex",
@@ -37,18 +37,7 @@ export default function PageHeader({ title, subtitle, imageSrc, altText }: PageH
           </div>
         )}
         <div style={{ flex: 1, minWidth: "250px" }}>
-          <h1
-            className="page-header-title"
-            style={{
-              fontFamily: "var(--font-mono), monospace",
-              fontSize: "clamp(1.25rem, 3vw, 1.75rem)",
-              color: "var(--cyber-white)",
-              marginTop: 0,
-              marginBottom: "1rem",
-            }}
-          >
-            {title}
-          </h1>
+          <h1 className="page-header-title">{title}</h1>
 
           <div className="roulette-container">
             <HexRoulette showFact={true} displayMode="inline" />

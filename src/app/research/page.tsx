@@ -6,11 +6,11 @@ import ProjectCard from "@/components/research/ProjectCard";
 
 export default function Research() {
   return (
-    <div className="animate-fade-in">
+    <div className="page-flow animate-fade-in">
       <PageHeader title="Research Interests" />
 
       {/* Research Areas Grid */}
-      <section className="section" style={{ paddingTop: "2rem" }}>
+      <section className="section">
         <div
           style={{
             display: "grid",
@@ -24,15 +24,12 @@ export default function Research() {
         </div>
       </section>
 
-      <div className="cyber-divider" />
-
       {/* Research Interests */}
-      <section className="section" style={{ paddingTop: "2rem" }}>
+      <section className="section" style={{ paddingTop: 0 }}>
         <div
           style={{
             display: "flex",
             flexWrap: "wrap",
-            justifyContent: "center",
             gap: "0.75rem",
           }}
         >
@@ -47,26 +44,22 @@ export default function Research() {
         </div>
       </section>
 
-      <div className="cyber-divider" />
-
       {/* Projects */}
-      <section className="section" style={{ paddingTop: "2rem" }}>
+      <section className="section">
         <h2 className="section-heading">Recent Projects</h2>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: "1.5rem" }}>
+        <div className="achievements-stack">
           {projects.map((project, index) => (
             <ProjectCard key={project.title} project={project} index={index} />
           ))}
         </div>
       </section>
 
-      <div className="cyber-divider" />
-
       {/* CTF Unplugged */}
-      <section className="section" style={{ paddingTop: "2rem" }}>
+      <section className="section">
         <h2 className="section-heading">CTF Unplugged</h2>
-        <div className="cyber-card">
-          <p style={{ margin: 0, color: "var(--text-secondary)", lineHeight: "1.7" }}>
+        <div>
+          <p className="prose-block">
             Inspired by the Computer Science Unplugged project, a Capture the Flag (CTF) Unplugged
             was born as an offline cybersecurity competition for high schools.{" "}
             <ExternalLink href="/ctf-unplugged/CTF_Unplugged_May_2019.docx">
@@ -79,30 +72,12 @@ export default function Research() {
         </div>
       </section>
 
-      <div className="cyber-divider" />
-
       {/* Collaboration */}
-      <section className="section" style={{ paddingTop: "2rem" }}>
+      <section className="section">
         <h2 className="section-heading">Collaboration</h2>
 
-        <div
-          className="cyber-card"
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            flexWrap: "wrap",
-            gap: "1rem",
-          }}
-        >
-          <p
-            style={{
-              margin: 0,
-              color: "var(--text-secondary)",
-              flex: 1,
-              minWidth: "200px",
-            }}
-          >
+        <div className="cta-row">
+          <p className="prose-block" style={{ flex: 1, minWidth: "200px" }}>
             I am open for collaboration on various cybersecurity, machine learning, and education
             projects.
           </p>

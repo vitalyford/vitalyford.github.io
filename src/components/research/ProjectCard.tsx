@@ -8,53 +8,42 @@ interface ProjectCardProps {
 
 export default function ProjectCard({ project, index }: ProjectCardProps) {
     return (
-        <div className="cyber-card">
-            <div style={{ display: "flex", alignItems: "flex-start", gap: "1rem", marginBottom: "1rem" }}>
-                <span
-                    style={{
-                        fontFamily: "var(--font-mono), monospace",
-                        color: "var(--cyber-cyan)",
-                        fontSize: "1.5rem",
-                        fontWeight: 700,
-                        lineHeight: 1,
-                    }}
-                >
-                    {index < 9 ? `0${index + 1}` : index + 1}
-                </span>
-                <div style={{ flex: 1 }}>
-                    <h3 style={{ margin: 0, marginBottom: "0.5rem" }}>
-                        {project.href ? (
-                            <ExternalLink href={project.href}>{project.title}</ExternalLink>
-                        ) : (
-                            project.title
-                        )}
-                    </h3>
-                    <p style={{ color: "var(--text-secondary)", margin: 0 }}>{project.description}</p>
-                    {project.presenters && (
-                        <p style={{ color: "var(--text-secondary)", marginTop: "0.5rem" }} className="text-medium">
-                            <strong>Students:</strong> {project.presenters}
-                        </p>
+        <div className="achievement-card achievement-card--index">
+            <span className="achievement-year">
+                {index < 9 ? `0${index + 1}` : index + 1}
+            </span>
+            <div className="achievement-content">
+                <h3 className="project-card-title achievement-title" style={{ marginBottom: "0.5rem" }}>
+                    {project.href ? (
+                        <ExternalLink href={project.href}>{project.title}</ExternalLink>
+                    ) : (
+                        project.title
                     )}
-                </div>
+                </h3>
+                <p className="achievement-desc">{project.description}</p>
+                {project.presenters && (
+                    <p className="achievement-desc" style={{ marginTop: "0.5rem" }}>
+                        <strong>Students:</strong> {project.presenters}
+                    </p>
+                )}
+                {project.highlights && (
+                    <ul
+                        style={{
+                            margin: "0.75rem 0 0",
+                            paddingLeft: "1.25rem",
+                            display: "grid",
+                            gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
+                            gap: "0.25rem 1.5rem",
+                        }}
+                    >
+                        {project.highlights.map((highlight) => (
+                            <li key={highlight} className="text-medium" style={{ marginBottom: 0 }}>
+                                {highlight}
+                            </li>
+                        ))}
+                    </ul>
+                )}
             </div>
-
-            {project.highlights && (
-                <ul
-                    style={{
-                        marginLeft: "2.5rem",
-                        marginBottom: 0,
-                        display: "grid",
-                        gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
-                        gap: "0.25rem 1rem",
-                    }}
-                >
-                    {project.highlights.map((highlight) => (
-                        <li key={highlight} className="text-medium">
-                            {highlight}
-                        </li>
-                    ))}
-                </ul>
-            )}
         </div>
     );
 }

@@ -20,10 +20,10 @@ export default function Contact() {
   };
 
   return (
-    <div className="animate-fade-in">
+    <div className="page-flow animate-fade-in">
       <PageHeader title="Contact" />
 
-      <section className="section" style={{ paddingTop: "2rem" }}>
+      <section className="section">
         <div
           style={{
             display: "grid",
@@ -76,16 +76,12 @@ export default function Contact() {
       </section>
 
       {/* Office Hours */}
-      <section className="section" style={{ paddingTop: "2rem" }}>
-        <div className="cyber-card">
-          <h3 className="section-heading" style={{ marginBottom: "1rem" }}>
-            Office Hours
-          </h3>
-          <p style={{ color: "var(--text-secondary)", margin: 0 }}>
-            For office hours and scheduling, please check my <a href="/schedule">schedule page</a>{" "}
-            or email me to set up a meeting.
-          </p>
-        </div>
+      <section className="section">
+        <h2 className="section-heading">Office Hours</h2>
+        <p className="prose-block">
+          For office hours and scheduling, please check my <a href="/schedule">schedule page</a>{" "}
+          or email me to set up a meeting.
+        </p>
       </section>
 
       {/* Toast Notification */}

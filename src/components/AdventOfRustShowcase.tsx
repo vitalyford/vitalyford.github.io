@@ -9,11 +9,8 @@ const p = { color: "var(--text-secondary)", lineHeight: 1.6, marginBottom: "1.2r
 
 export default function AdventOfRustShowcase() {
     return (
-        <section className="animate-fade-in" style={{ padding: "4rem 0" }}>
-            <div className="section-heading" style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
-                <span>Beyond Academics</span>
-                <div style={{ height: "1px", flex: 1, background: "linear-gradient(90deg, var(--cyber-cyan-glow), transparent)" }} />
-            </div>
+        <section className="section">
+            <h2 className="section-heading">Beyond Academics</h2>
 
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(350px, 1fr))", gap: "2.5rem", alignItems: "stretch" }}>
                 <div className="cyber-card" style={{ padding: "2rem", position: "relative" }}>

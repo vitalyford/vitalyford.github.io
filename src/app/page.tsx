@@ -18,7 +18,7 @@ export default function Home() {
   const isLerliaEnabled = process.env.NEXT_PUBLIC_LERLIA === "true";
 
   return (
-    <div className="animate-fade-in">
+    <div className="home page-flow animate-fade-in">
       {isLerliaEnabled && (
         <Script
           src="https://privacy-staging.lerlia.com/snippet/v1.js"
@@ -34,33 +34,19 @@ export default function Home() {
         yearsActive={yearsActive}
       />
 
-      <div className="cyber-divider" />
-
       {/* GitHub Activity */}
-      <section style={{ padding: "2rem 0" }}>
+      <section className="section">
         <h2 className="section-heading">GitHub Activity</h2>
-        <div className="cyber-card" style={{ padding: "1.5rem", overflow: "hidden" }}>
-          <GitHubActivityFun username="vitalyford" />
-        </div>
+        <GitHubActivityFun username="vitalyford" />
       </section>
-
-      <div className="cyber-divider" />
 
       <AdventOfRustShowcase />
 
-      <div className="cyber-divider" />
-
       <FeaturedProjects />
-
-      <div className="cyber-divider" />
 
       <AchievementsSection />
 
-      <div className="cyber-divider" />
-
       <AboutSection />
-
-      <div className="cyber-divider" />
 
       <QuotesStream />
     </div>

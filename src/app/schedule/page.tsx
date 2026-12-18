@@ -3,10 +3,10 @@ import ExternalLink from "@/components/ExternalLink";
 
 export default function Schedule() {
   return (
-    <div className="animate-fade-in">
+    <div className="page-flow animate-fade-in">
       <PageHeader title="Current Semester Schedule" />
 
-      <section style={{ padding: "2rem 0" }}>
+      <section className="section">
         <div className="cyber-card">
           <div
             style={{

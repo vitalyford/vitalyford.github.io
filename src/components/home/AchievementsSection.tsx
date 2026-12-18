@@ -10,6 +10,9 @@ const AchievementsSection = () => {
                 {achievements.map((item) => {
                     const content = (
                         <>
+                            <span className="achievement-year">
+                                {item.year}
+                            </span>
                             <div className="achievement-content">
                                 <h3 className="project-card-title achievement-title">
                                     {item.title}
@@ -18,11 +21,6 @@ const AchievementsSection = () => {
                                     {item.description}
                                 </p>
                             </div>
-                            {item.year && (
-                                <span className="achievement-year">
-                                    {item.year}
-                                </span>
-                            )}
                         </>
                     );
 
@@ -32,15 +30,14 @@ const AchievementsSection = () => {
                             href={item.href}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="cyber-card project-card-link achievement-card"
-                            style={{ textDecoration: "none" }}
+                            className="project-card-link achievement-card"
                         >
                             {content}
                         </a>
                     ) : (
                         <div
                             key={item.title}
-                            className="cyber-card achievement-card"
+                            className="achievement-card"
                         >
                             {content}
                         </div>

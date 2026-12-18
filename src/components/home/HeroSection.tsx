@@ -10,21 +10,15 @@ const HeroSection = () => {
             <div className="cyber-hero-grid">
                 {/* Left Column: Content */}
                 <div className="animate-slide-up">
-                    <h2 className="cyber-hero-subtitle" style={{ marginBottom: "1.5rem" }}>
-                        &gt;&gt; Discover Innovation → Deliver Success
-                    </h2>
-
-
-
-                    <h1 className="hero-title" style={{ marginBottom: "2rem" }}>
+                    <h1 className="hero-title" style={{ marginBottom: "1rem" }}>
                         <span style={{ color: "var(--cyber-red)", opacity: 0.9 }}>$ </span>
                         whoami
                         <span className="terminal-cursor" style={{ backgroundColor: "var(--cyber-red)" }} />
                     </h1>
 
-                    <div className="roulette-container">
-                        <HexRoulette showFact={true} displayMode="inline" />
-                    </div>
+                    <p className="cyber-hero-subtitle">
+                        &gt;&gt; Discover Innovation → Deliver Success
+                    </p>
 
                     <p className="cyber-bio-text">
                         Associate Professor and Program Director at{" "}
@@ -44,6 +38,10 @@ const HeroSection = () => {
                         <Link href="/contact" className="cyber-btn cyber-btn-lg">
                             <span>Get in Touch</span>
                         </Link>
+                    </div>
+
+                    <div className="hero-roulette">
+                        <HexRoulette showFact={true} displayMode="inline" />
                     </div>
                 </div>
 
@@ -74,26 +72,13 @@ const HeroSection = () => {
                         </div>
                     </div>
                     <div style={{ position: "relative" }}>
-                        <div
-                            style={{
-                                padding: "6px",
-                                background: "var(--cyber-dark)",
-                                border: "1px solid var(--cyber-white)",
-                                borderRadius: "16px",
-                                boxShadow: "0 0 15px var(--cyber-white-glow)",
-                            }}
-                        >
+                        <div className="profile-frame">
                             <Image
                                 src="/images/profile.jpg"
-                                alt="Profile"
+                                alt="Vitaly Ford"
                                 width={320}
                                 height={320}
-                                style={{
-                                    objectFit: "cover",
-                                    width: "320px",
-                                    height: "320px",
-                                    borderRadius: "12px",
-                                }}
+                                priority
                             />
                         </div>
 
